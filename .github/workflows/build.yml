@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - "build.yaml"
       - "boards/*"
       - "config/*"
     tags-ignore:

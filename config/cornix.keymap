@@ -270,10 +270,10 @@
             //               |     |      |      |      |        |  |       |      |       |       |      |
 
             bindings = <
-&none  &kp EXCL  &kp AT    &kp HASH   &kp DLLR   &kp PRCNT                  &kp CARET  &kp AMPS      &kp ASTRK  &kp LPAR   &kp GRAVE  &kp PIPE
-&none  &none     &kp LBKT  &kp RBKT   &kp LBRC   &kp RBRC                   &kp LEFT   &kp DOWN      &kp UP     &kp RIGHT  &kp DQT    &kp SQT
-&none  &none     &kp RBKT  &kp LA(C)  &kp LA(V)  &kp BSLH   &trans  &trans  &kp FSLH   &kp QUESTION  &kp GRAVE  &kp TILDE  &kp SQT    &none
-&none  &none     &none     &none      &trans     &sl 3                      &trans     &trans        &kp GRAVE  &none      &none      &none
+&none  &kp EXCL    &kp AT    &kp HASH   &kp DLLR   &kp PRCNT                  &kp CARET  &kp AMPS      &kp ASTRK  &kp LPAR   &kp GRAVE  &kp PIPE
+&none  &kp ESCAPE  &kp LBKT  &kp RBKT   &kp LBRC   &kp RBRC                   &kp LEFT   &kp DOWN      &kp UP     &kp RIGHT  &kp DQT    &kp SQT
+&none  &none       &kp RBKT  &kp LA(C)  &kp LA(V)  &kp BSLH   &trans  &trans  &kp FSLH   &kp QUESTION  &kp GRAVE  &kp TILDE  &kp SQT    &none
+&none  &none       &none     &none      &trans     &sl 3                      &trans     &trans        &kp GRAVE  &none      &none      &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;

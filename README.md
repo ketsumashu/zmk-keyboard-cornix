@@ -96,7 +96,7 @@ The pinned ZMK fork provides the custom Studio RPC protocol required by
 [DYA Studio](https://studio.dya.cormoran.works/). The central snippet enables
 BLE profile management, battery history, activity settings, custom settings,
 runtime macros and combos, fast keymap access, live key input, and device info.
-Runtime macros and combos start with eight slots each; existing definitions
+Runtime macros start with eight slots and combos with 32 slots; existing definitions
 in the keymap remain separate. Trackball configuration, OS detection, and
 other optional DYA modules are not enabled by this configuration.
 Deep sleep (`CONFIG_ZMK_SLEEP`) remains disabled, matching the existing

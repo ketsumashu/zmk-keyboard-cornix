@@ -145,75 +145,7 @@
         };
     };
 
-    combos {
-        compatible = "zmk,combos";
-
-        cb_ltm {
-            bindings = <&kp TAB>;
-            key-positions = <2 1>;
-            layers = <0>;
-        };
-
-        cb_lm {
-            bindings = <&sk LCTRL>;
-            key-positions = <14 13>;
-            layers = <0>;
-        };
-
-        cb_enter {
-            bindings = <&kp LEFT_SHIFT>;
-            key-positions = <25 26>;
-            layers = <0>;
-        };
-
-        lpar {
-            bindings = <&kp LEFT_PARENTHESIS>;
-            key-positions = <7 8>;
-            layers = <0>;
-        };
-
-        rpar {
-            bindings = <&kp RIGHT_PARENTHESIS>;
-            key-positions = <8 9>;
-            layers = <0>;
-        };
-
-        lbracket {
-            bindings = <&kp LEFT_BRACKET>;
-            key-positions = <19 20>;
-            layers = <0>;
-        };
-
-        rbracet {
-            bindings = <&kp RIGHT_BRACKET>;
-            key-positions = <20 21>;
-            layers = <0>;
-        };
-
-        hypen {
-            bindings = <&kp MINUS>;
-            key-positions = <9 10>;
-            layers = <0>;
-        };
-
-        equall {
-            bindings = <&kp EQUAL>;
-            key-positions = <21 22>;
-            layers = <0>;
-        };
-
-        qupte {
-            bindings = <&kp SINGLE_QUOTE>;
-            key-positions = <33 34>;
-            layers = <0>;
-        };
-
-        bksp {
-            bindings = <&kp BACKSPACE>;
-            key-positions = <18 19>;
-            layers = <0>;
-        };
-    };
+    combos { compatible = "zmk,combos"; };
 
     keymap {
         compatible = "zmk,keymap";

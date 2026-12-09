@@ -41,29 +41,29 @@ Zephyr 4.1 では ZMK 用の修飾付き board target 構文が導入されて�
 
 ## DYA Studio サポート
 
-テンプレート構成では DYA Studio 拡張を既定で有効にする想定です。
-通常の ZMK Studio は RPC transport として有効のまま使います。
+この構成では `config/west.yml` に固定した `cormoran/zmk` の `main+dya` 系と
+拡張モジュールを使います。公式 ZMK の `main` にモジュールを追加するだけでは、
+拡張用の Custom Studio RPC は有効になりません。
 
-利用する west manifest には、次の DYA Studio 関連モジュールが必要です。
+`build.yaml` は通常ファームの全デバイスに `cornix-dya-common` を指定し、
+親機だけに `cornix-dya-central` と `studio-rpc-usb-uart` を追加しています。
+設定リセット用のビルドには DYA 用 snippet を指定しません。
 
-- `zmk-module-ble-management`
-- `zmk-module-battery-history`
-- `zmk-module-settings-rpc`
-- `zmk-module-runtime-input-processor`
+有効になる機能は BLE 接続先管理、バッテリー履歴、アイドル時間等の設定、
+カスタム設定、動的マクロ・コンボ編集、キーマップの高速取得、押下キー表示、
+デバイス情報です。動的マクロ・コンボはそれぞれ既定で8枠あり、既存の
+キーマップ内の定義とは別に管理されます。トラックボール設定や OS 自動判定など、
+その他の追加モジュールは有効にしていません。
+ディープスリープ (`CONFIG_ZMK_SLEEP`) は元の構成と同じく無効です。
+Studio でスリープ時間を変更しても、ディープスリープ自体は有効になりません。
 
-無効化したい場合は、利用者側の `.conf` または build `cmake-args` で必要な項目を `n` に上書きしてください。
-代表例:
+ドングルなしの場合は左手を USB 接続します。この構成への移行時は、
+左右の通信設定を揃えるため両側を同じビルドのファームへ更新してください。
+移行前のファームと Studio 設定を保存し、設定リセットは必要な場合だけ行ってください。
+設定リセットでは保存済みのキーマップやペアリング情報も消えます。
 
-```conf
-CONFIG_ZMK_RUNTIME_INPUT_PROCESSOR=n
-CONFIG_ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=n
-CONFIG_ZMK_BLE_MANAGEMENT=n
-CONFIG_ZMK_BLE_MANAGEMENT_STUDIO_RPC=n
-CONFIG_ZMK_BATTERY_HISTORY=n
-CONFIG_ZMK_BATTERY_HISTORY_STUDIO_RPC=n
-CONFIG_ZMK_SETTINGS_RPC=n
-CONFIG_ZMK_SETTINGS_RPC_STUDIO=n
-```
+Studio で保存した変更は Git の `.keymap` には同期されません。
+詳しくは英語版の [DYA Studio](./README.md#dya-studio) 節を参照してください。
 
 ## SoftDevice なしの flash layout について
 

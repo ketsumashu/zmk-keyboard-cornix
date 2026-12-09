@@ -15,7 +15,7 @@
 include:
   - board: nice_nano//zmk
     shield: cornix_dongle_adapter cornix_dongle_eyelash dongle_display
-    snippet: studio-rpc-usb-uart nrf52840-nosd
+    snippet: studio-rpc-usb-uart nrf52840-nosd cornix-dya-common cornix-dya-central
     artifact-name: cornix_dongle_nosd
   # dongle screen not yet supports zephyr4
   # - board: seeeduino_xiao_ble
@@ -28,15 +28,17 @@ include:
   #   artifact-name: cornix_dongle_zds_nano
   - board: cornix_left//zmk
     # shield: cornix_indicator
-    snippet: studio-rpc-usb-uart
+    snippet: studio-rpc-usb-uart cornix-dya-common cornix-dya-central
     artifact-name: cornix_left_default_nosd
 
   - board: cornix_ph_left//zmk
     # shield: cornix_indicator
+    snippet: cornix-dya-common
     artifact-name: cornix_left_for_dongle_nosd
 
   - board: cornix_right//zmk
     # shield: cornix_indicator
+    snippet: cornix-dya-common
     artifact-name: cornix_right_nosd
 
   - board: cornix_right//zmk

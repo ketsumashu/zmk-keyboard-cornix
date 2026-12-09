@@ -8,7 +8,8 @@ ZMK board definitions and shields for the Cornix split ergonomic keyboard.
 
 **Current board release:** [`v3.0.0`](https://github.com/hitsmaxft/zmk-keyboard-cornix/releases/tag/v3.0.0)
 
-**ZMK baseline:** `main` with Zephyr 4.1
+**ZMK baseline:** pinned `cormoran/zmk` `main+dya` with Zephyr 4.1;
+see `config/west.yml` for the exact revision.
 
 ![Cornix with dongle](images/cornix_with_dongle.png)
 
@@ -42,14 +43,21 @@ It must not contain `CONFIG_SETTINGS_NONE=y`.
 
 ## Build targets
 
+The default `build.yaml` enables DYA Studio extensions. Keep
+`cornix-dya-common` on every half (and the dongle when used) so the split
+relay settings match. Add `cornix-dya-central` and `studio-rpc-usb-uart`
+only to the central device. Settings-reset builds do not use the DYA snippets.
+
 Standard split:
 
 ```yaml
 include:
   - board: cornix_left//zmk
+    snippet: studio-rpc-usb-uart cornix-dya-common cornix-dya-central
     artifact-name: cornix_left
 
   - board: cornix_right//zmk
+    snippet: cornix-dya-common
     artifact-name: cornix_right
 
   - board: cornix_right//zmk
@@ -63,13 +71,15 @@ Dongle integration:
 include:
   - board: nice_nano//zmk
     shield: cornix_dongle_adapter cornix_dongle_eyelash dongle_display
-    snippet: studio-rpc-usb-uart
+    snippet: studio-rpc-usb-uart nrf52840-nosd cornix-dya-common cornix-dya-central
     artifact-name: cornix_dongle
 
   - board: cornix_ph_left//zmk
+    snippet: cornix-dya-common
     artifact-name: cornix_left_for_dongle
 
   - board: cornix_right//zmk
+    snippet: cornix-dya-common
     artifact-name: cornix_right
 
   - board: nice_nano//zmk
@@ -79,6 +89,29 @@ include:
 
 Use `cornix_dongle_eyelash` only when the dongle board does not already expose
 `zephyr,display`. The `dongle_display` module supplies the display widgets.
+
+## DYA Studio
+
+The pinned ZMK fork provides the custom Studio RPC protocol required by
+[DYA Studio](https://studio.dya.cormoran.works/). The central snippet enables
+BLE profile management, battery history, activity settings, custom settings,
+runtime macros and combos, fast keymap access, live key input, and device info.
+Runtime macros and combos start with eight slots each; existing definitions
+in the keymap remain separate. Trackball configuration, OS detection, and
+other optional DYA modules are not enabled by this configuration.
+Deep sleep (`CONFIG_ZMK_SLEEP`) remains disabled, matching the existing
+configuration; changing a sleep timeout in Studio does not enable deep sleep.
+
+For a standard split, connect the **left** half over USB. Flash both halves
+from the same build when moving to this configuration, because the split
+relay protocol is enabled on both. Preserve a copy of your current firmware
+and Studio settings before migrating. Clear settings only if old bonds or
+settings prevent migration; a settings reset also removes saved keymaps.
+
+Studio edits are stored on the keyboard, not in Git. To use a newly compiled
+`.keymap` after editing in Studio, restore the stock settings in Studio;
+this discards the Studio keymap edits. Firmware compilation alone does not
+verify USB, BLE, split relay, or saving settings on physical hardware.
 
 ## RGB indicators
 

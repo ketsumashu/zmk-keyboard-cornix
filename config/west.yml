@@ -14,8 +14,9 @@ manifest:
       url-base: https://github.com/cormoran
   projects:
     - name: zmk
-      remote: zmkfirmware
-      revision: main
+      remote: cormoran
+      # main+dya: Zephyr 4.1 and the custom Studio RPC/keymap hooks.
+      revision: e5c9b6915b56801193e359dd9bad4a167ce0d1b8
       clone-depth: 1
       import:
         file: app/west.yml
@@ -34,19 +35,43 @@ manifest:
     # DYA Studio extensions. ZMK Studio remains enabled as the shared RPC transport.
     - name: zmk-module-ble-management
       remote: cormoran
-      revision: main
+      revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4
       clone-depth: 1
     - name: zmk-module-battery-history
       remote: cormoran
-      revision: main
+      revision: 307755dd2ad4d320e14de162e8e5ef018f29d929
       clone-depth: 1
     - name: zmk-module-settings-rpc
       remote: cormoran
-      revision: main
+      revision: 78f86df9e6c5edaf57bef3ccbd7f360cfdf49291
       clone-depth: 1
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: main
+      revision: decf628d7ce5ed95b520c650824c28ea9de649c1
+      clone-depth: 1
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f
+      clone-depth: 1
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: 38530962eb7061b60efcb98e84585cfb1f0cb6de
+      clone-depth: 1
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: d9490e7b5d41c516221d131241009e81740efcee
+      clone-depth: 1
+    - name: zmk-feature-fast-keymap
+      remote: cormoran
+      revision: 21d9af3c2ad694f823ad007b361b091c1e366eee
+      clone-depth: 1
+    - name: zmk-feature-input-stream
+      remote: cormoran
+      revision: aeb015908a42a7615ccdccc7feb3a10d23132a71
+      clone-depth: 1
+    - name: zmk-feature-device-info
+      remote: cormoran
+      revision: 8cedd2dd9f04e19ea5a17b94914dd47a09d8db11
       clone-depth: 1
     #- name: zmk-dongle-screen
     #  remote: janpfischer

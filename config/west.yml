@@ -1,3 +1,4 @@
+
 manifest:
   remotes:
     - name: zmkfirmware
@@ -51,7 +52,7 @@ manifest:
       clone-depth: 1
     - name: zmk-feature-custom-settings
       remote: cormoran
-      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f
+      revision: 11fc4dda8ac11b1ff33101a6e59377021fec381b
       clone-depth: 1
     - name: zmk-feature-runtime-macro
       remote: cormoran
@@ -79,3 +80,4 @@ manifest:
     #  clone-depth: 1
   self:
     path: config
+
